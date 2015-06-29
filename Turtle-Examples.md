@@ -14,11 +14,16 @@ Any entity, object or data property that can't be associated with an existing ob
 ```
 :a_service_profile
     a owls:ServiceProfile ;
-    owls:Profile a_profile ;
+    owls:presents a_profile ;
+    # todo: add a process model
     .
 
 : a_profile 
     a owls:Profile ;
+   
+    # backref to the service
+    owls:presentedBy :a_service_profile ;
+
     # equivalentTo dc:title
     owls:serviceName "A WCS" ;
     # equivalentTo dc:description
@@ -139,6 +144,7 @@ Any entity, object or data property that can't be associated with an existing ob
     dc:subject "turtles ; biodiversity ; wetlands ; boulder ;" ;
     esip:Keyword "turtles ; biodiversity ; wetlands ; boulder ;" ;
     dcat:distribution :dataset_distribution ;
+    bcube:hasParameter :turtle_name, :turtle_location ;
     .
 
 :dataset_distribution
@@ -147,7 +153,31 @@ Any entity, object or data property that can't be associated with an existing ob
     dc:title "Turtle Locations" ;
     dcat:modified "2015-06-02"^^xsd:date ;
     dcat:accessUrl "http://example.com/my_turtle_file.zip"^^xsd:anyURL ;
+    dcat:mediaType "application/x-zip" ;
     .
+
+:turtle_name
+    a bcube:Parameter ;
+    rdfs:label "Turtle Name" ;
+    esip:datafield :name_field ;
+    .
+
+:name_field
+    a esip:DataField ; 
+    # this seems incredibly unnecessary
+    esip:FieldType <http://www.w3.org/2001/XMLSchema#string> ;
+    . 
+
+:turtle_location
+    a bcube:Parameter ;
+    rdfs:label "Turtle Location" ;
+    esip:datafield :location_field ;
+    .
+:location_field
+    a esip:DataField ; 
+    # this seems incredibly unnecessary
+    esip:FieldType <http://www.w3.org/2001/XMLSchema#string> ;
+    . 
 ```
 
 
@@ -155,5 +185,66 @@ Any entity, object or data property that can't be associated with an existing ob
 
 ```
 :a_metadata_record
-   a dcat:record ;
+    a dcat:record ;
+    dc:title "Distribution of Turtles in the city of Boulder" ;
+    dc:description" "A longer discussion of all the turtles in the city of Boulder and why we care." ;
+    dc:subject "turtles ; biodiversity ; wetlands ; boulder ;" ;
+    esip:Keyword "turtles ; biodiversity ; wetlands ; boulder ;" ;
+    bcube:version "ISO 19115-2" ;
+    dcat:spatial "POLYGON((0 0,4 0,4 4,0 4,0 0),(1 1, 2 1, 2 2, 1 2,1 1))" ;
+    dcat:temporal "2000-01-15T00:45:00Z/2010-01-15T00:06:00Z" ; 
+    dc:contact :wcs_contact ;
+    bcube:url :metadata_link_1, :metadata_link_2 ;
+    
+    .
+
+:metadata_link_1
+    a bcube:Url ;
+    # the url
+    bcube:location "http://www.example.com/metadata.xml"^^xsd:anyURL ; 
+
+    # the type of url (harvested, extracted?)
+    bcube:type "extracted" ;
+
+    # the received http status code from the link checker
+    bcube:httpStatus "200"^^xsd:integer ;
+
+    # the aggregated status bucket (200, 300, 400, 500, 900 (app error))
+    bcube:aggregatedStatus "200"^^xsd:integer ;
+
+    # text from the link checker response
+    bcube:statusDescription "OK"^^xsd:string ;
+
+    # an indication of the kind of url - complete url extracted from the response
+    # or some generated url for opensearch, ogc, thredds, etc
+    # enum: [good | bad | we don't know]
+    bcube:truthiness "Good"^^xsd:string ;
+
+    # date of the status check
+    dc:modified "2015-06-25T07:30.246Z"^^xsd:date ;
+    .
+
+:metadata_link_2
+    a bcube:Url ;
+    # the url
+    bcube:location "http://www.example.com/opendap/something/else/catalog.xml"^^xsd:anyURL ; 
+
+    # the type of url (harvested, extracted?)
+    bcube:type "generated" ;
+
+    # the received http status code from the link checker
+    bcube:httpStatus "200"^^xsd:integer ;
+
+    # the aggregated status bucket (200, 300, 400, 500, 900 (app error))
+    bcube:aggregatedStatus "200"^^xsd:integer ;
+
+    # text from the link checker response
+    bcube:statusDescription "OK"^^xsd:string ;
+
+    # this is not necessarily true for this url.
+    bcube:truthiness "We Don't Know"^^xsd:string ;
+
+    # date of the status check
+    dc:modified "2015-06-25T07:30.246Z"^^xsd:date ;
+    .
 ```
