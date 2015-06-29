@@ -14,7 +14,8 @@ Any entity, object or data property that can't be associated with an existing ob
 ```
 :a_service_profile
     a owls:ServiceProfile ;
-    owls:Profile a_profile .
+    owls:Profile a_profile ;
+    .
 
 : a_profile 
     a owls:Profile ;
@@ -44,49 +45,115 @@ Any entity, object or data property that can't be associated with an existing ob
         :second_service_parameter ;
 
     # the service category (the protocol?)
-    owls:ServiceCategory :service_category .
+    owls:ServiceCategory :service_category ;
+
+    # a reference to a dcat dataset
+    # but we should discuss the verbs
+    dcat:dataset :a_dataset ;
+
+    # and a metadata record
+    dcat:record :a_metadata_record 
+
+    # and our harvested url
+    bcube:url :response_url ;
+    .
 
 :wcs_contact
     a foaf:Person ;
     foaf:name "A. Researcher" ;
-    rdfs:label "A GIS Person" .
+    rdfs:label "A GIS Person" ;
+    .
 
 :service_category
     a owls:ServiceCategory ;
     # this is also not really the correct usage (it is an enumeration?)
     owls:categoryName "Response Types" ;
-    owls:taxonomy "OGC" .
- 
+    owls:taxonomy "OGC" ;
+    .
+
+:response_url 
+    a bcube:Url ;
+    # the url
+    bcube:location "http://www.example.com/response?service=wcs&version=1.1.2&request=GetCapabilities"^^xsd:anyURL ; 
+
+    # the type of url (harvested, extracted?)
+    bcube:type "harvested" ;
+
+    # the received http status code from the link checker
+    bcube:httpStatus "404"^^xsd:integer ;
+
+    # the aggregated status bucket (200, 300, 400, 500, 900 (app error))
+    bcube:aggregatedStatus "400"^^xsd:integer ;
+
+    # text from the link checker response
+    bcube:statusDescription "Not Found"^^xsd:string ;
+
+    # an indication of the kind of url - complete url extracted from the response
+    # or some generated url for opensearch, ogc, thredds, etc
+    # enum: [good | bad | we don't know]
+    bcube:truthiness "Good"^^xsd:string ;
+
+    # date of the status check
+    dc:modified "2015-06-25T07:30.246Z"^^xsd:date ;
+    .
+    
 :a_profiles_bbox
     a esip:BoundingBox ;
     # these are not correct as far as mapping to the wkt, fyi. that isn't even a proper bbox!
     esip:northBound "4.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
     esip:southBound "0.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
     esip:eastBound "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
-    esip:westBound "1.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+    esip:westBound "1.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+    .
 
 :first_service_parameter
     a owls:ServiceParameter ;
     owls:serviceParameterName "Request" ;
-    owls:Parameter :first_parameter .
+    owls:Parameter :first_parameter ;
+    .
 
 :second_service_parameter
     a owls:ServiceParameter ;
     owls:serviceParameterName "Version" ;
-    owls:Parameter :second_parameter .
+    owls:Parameter :second_parameter ;
+    .
 
 :first_parameter
     a owls:Parameter ;
-    rdfs:label "Request" .
+    rdfs:label "Request" ;
+    .
 
 :second_parameter
     a owls:Parameter ;
-    rdfs:label "Version" .
-
+    rdfs:label "Version" ;
+    .
 ```
 
 ##### Example 2. A Dataset
 
+```
+:a_dataset
+    a dcat:dataset ;
+    dc:title "Distribution of Turtles in the city of Boulder" ;
+    dc:description" "A longer discussion of all the turtles in the city of Boulder and why we care." ;
+    dc:subject "turtles ; biodiversity ; wetlands ; boulder ;" ;
+    esip:Keyword "turtles ; biodiversity ; wetlands ; boulder ;" ;
+    dcat:distribution :dataset_distribution ;
+    .
+
+:dataset_distribution
+    a dcat:Distribution ;
+    # still don't know that we can reliably identify this
+    dc:title "Turtle Locations" ;
+    dcat:modified "2015-06-02"^^xsd:date ;
+    dcat:accessUrl "http://example.com/my_turtle_file.zip"^^xsd:anyURL ;
+    .
+```
 
 
 ##### Example 3. A Metadata Record
+
+```
+:a_metadata_record
+   a dcat:record ;
+```
