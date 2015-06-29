@@ -18,7 +18,7 @@ Any entity, object or data property that can't be associated with an existing ob
     # todo: add a process model
     .
 
-: a_profile 
+:a_profile 
     a owls:Profile ;
    
     # backref to the service
