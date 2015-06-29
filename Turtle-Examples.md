@@ -18,7 +18,23 @@ Any entity, object or data property that can't be associated with an existing ob
 
 : a_profile 
     a owls:Profile ;
-    owls:serviceName
+    # equivalentTo dc:title
+    owls:serviceName "A WCS" ;
+    # equivalentTo dc:description
+    owls:textDescription "This is our first WCS service profile in turtle." ;
+    # referencing a foaf person or organization
+    owls:contactInformation :wcs_contact ;
+
+    # the keywords as a semicolon-delimited string
+    dc:subject "turtles ; biodiversity ; wetlands ; boulder ;" ;
+    esip:Keyword "turtles ; biodiversity ; wetlands ; boulder ;" ;
+    
+    # the spatial reference information
+    dcat:spatial ""
+
+:wcs_contact
+    a foaf:Person ;
+    
 ```
 
 ##### Example 2. A Dataset
