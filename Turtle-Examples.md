@@ -30,11 +30,26 @@ Any entity, object or data property that can't be associated with an existing ob
     esip:Keyword "turtles ; biodiversity ; wetlands ; boulder ;" ;
     
     # the spatial reference information
-    dcat:spatial ""
+    dcat:spatial "POLYGON((0 0,4 0,4 4,0 4,0 0),(1 1, 2 1, 2 2, 1 2,1 1))" ;
+    esip:BoundingBox :a_profiles_bbox ;
+
+    dcat:temporal "2000-01-15T00:45:00Z/2010-01-15T00:06:00Z" ;
+    # note: there is some notion of time in esip but I don't understand the format. 
+   
+    bcube:version "1.1.2" ;
+    dc:language "eng" ;
 
 :wcs_contact
     a foaf:Person ;
-    
+    rdfs:label "A GIS Person" ;
+
+:a_profiles_bbox
+   a esip:BoundingBox ;
+   # these are not correct as far as mapping to the wkt, fyi. that isn't even a proper bbox!
+   esip:northBound "4.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+   esip:southBound "0.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+   esip:eastBound "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+   esip:westBound "1.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
 ```
 
 ##### Example 2. A Dataset
