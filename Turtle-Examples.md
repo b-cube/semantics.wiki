@@ -143,8 +143,9 @@ Any entity, object or data property that can't be associated with an existing ob
     dc:description" "A longer discussion of all the turtles in the city of Boulder and why we care." ;
     dc:subject "turtles ; biodiversity ; wetlands ; boulder ;" ;
     esip:Keyword "turtles ; biodiversity ; wetlands ; boulder ;" ;
-    dcat:distribution :dataset_distribution ;
+    dcat:hasDistribution :dataset_distribution ;
     bcube:hasParameter :turtle_name, :turtle_location ;
+    bcube:isDocumentedBy :a_metadata_record ;
     .
 
 :dataset_distribution
@@ -194,8 +195,8 @@ Any entity, object or data property that can't be associated with an existing ob
     dcat:spatial "POLYGON((0 0,4 0,4 4,0 4,0 0),(1 1, 2 1, 2 2, 1 2,1 1))" ;
     dcat:temporal "2000-01-15T00:45:00Z/2010-01-15T00:06:00Z" ; 
     dc:contact :wcs_contact ;
-    bcube:url :metadata_link_1, :metadata_link_2 ;
-    
+    bcube:hasUrl :metadata_link_1, :metadata_link_2 ;
+    bcube:documents :a_dataset ;
     .
 
 :metadata_link_1
