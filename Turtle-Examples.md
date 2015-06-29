@@ -14,7 +14,7 @@ Any entity, object or data property that can't be associated with an existing ob
 ```
 :a_service_profile
     a owls:ServiceProfile ;
-    owls:Profile a_profile ;
+    owls:Profile a_profile .
 
 : a_profile 
     a owls:Profile ;
@@ -39,17 +39,50 @@ Any entity, object or data property that can't be associated with an existing ob
     bcube:version "1.1.2" ;
     dc:language "eng" ;
 
+    # some parameters
+    owls:hasParameter :first_service_parameter,
+        :second_service_parameter ;
+
+    # the service category (the protocol?)
+    owls:ServiceCategory :service_category .
+
 :wcs_contact
     a foaf:Person ;
-    rdfs:label "A GIS Person" ;
+    foaf:name "A. Researcher" ;
+    rdfs:label "A GIS Person" .
 
+:service_category
+    a owls:ServiceCategory ;
+    # this is also not really the correct usage (it is an enumeration?)
+    owls:categoryName "Response Types" ;
+    owls:taxonomy "OGC" .
+ 
 :a_profiles_bbox
-   a esip:BoundingBox ;
-   # these are not correct as far as mapping to the wkt, fyi. that isn't even a proper bbox!
-   esip:northBound "4.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
-   esip:southBound "0.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
-   esip:eastBound "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
-   esip:westBound "1.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+    a esip:BoundingBox ;
+    # these are not correct as far as mapping to the wkt, fyi. that isn't even a proper bbox!
+    esip:northBound "4.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+    esip:southBound "0.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+    esip:eastBound "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+    esip:westBound "1.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+
+:first_service_parameter
+    a owls:ServiceParameter ;
+    owls:serviceParameterName "Request" ;
+    owls:Parameter :first_parameter .
+
+:second_service_parameter
+    a owls:ServiceParameter ;
+    owls:serviceParameterName "Version" ;
+    owls:Parameter :second_parameter .
+
+:first_parameter
+    a owls:Parameter ;
+    rdfs:label "Request" .
+
+:second_parameter
+    a owls:Parameter ;
+    rdfs:label "Version" .
+
 ```
 
 ##### Example 2. A Dataset
@@ -57,4 +90,3 @@ Any entity, object or data property that can't be associated with an existing ob
 
 
 ##### Example 3. A Metadata Record
-
