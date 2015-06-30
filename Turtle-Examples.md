@@ -9,6 +9,14 @@ The ontologies:
 
 Any entity, object or data property that can't be associated with an existing object will be tagged with the **bcube** prefix.
 
+TODOs:
+
+- [ ] : add uuid identifiers
+- [ ] : look up the SWEET Property definition for a reasonable parameter structure
+- [ ] : change the ESIP temporal extent to just use the startTime and endTime data properties
+- [ ] : add some verbs
+- [ ] : ServiceCategory definition (I have no exemplars)
+
 ##### Example 1. An OWL-S ServiceProfile
 
 ```
