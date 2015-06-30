@@ -20,24 +20,24 @@ TODOs:
 ##### Example 1. An OWL-S ServiceProfile
 
 ```
-:a_service_profile
+:10d3f3f3-c366-4493-9f41-8ed51ec2d953
     a owls:ServiceProfile ;
     owls:presents a_profile ;
     # todo: add a process model
     .
 
-:a_profile 
+:9c8c8e88-b293-4c9b-ad7c-94d57c6587ef 
     a owls:Profile ;
    
     # backref to the service
-    owls:presentedBy :a_service_profile ;
+    owls:presentedBy :10d3f3f3-c366-4493-9f41-8ed51ec2d953 ;
 
     # equivalentTo dc:title
     owls:serviceName "A WCS" ;
     # equivalentTo dc:description
     owls:textDescription "This is our first WCS service profile in turtle." ;
     # referencing a foaf person or organization
-    owls:contactInformation :wcs_contact ;
+    owls:contactInformation :5e43e024-7400-485b-80e6-b33ffe3bf962 ;
 
     # the keywords as a semicolon-delimited string
     dc:subject "turtles ; biodiversity ; wetlands ; boulder ;" ;
@@ -45,7 +45,7 @@ TODOs:
     
     # the spatial reference information
     dcat:spatial "POLYGON((0 0,4 0,4 4,0 4,0 0),(1 1, 2 1, 2 2, 1 2,1 1))" ;
-    esip:BoundingBox :a_profiles_bbox ;
+    esip:BoundingBox :f173e6ba-d8f6-4ec9-b609-e30cd6dedbcd ;
 
     dcat:temporal "2000-01-15T00:45:00Z/2010-01-15T00:06:00Z" ;
     # note: there is some notion of time in esip but I don't understand the format. 
@@ -58,33 +58,26 @@ TODOs:
         :second_service_parameter ;
 
     # the service category (the protocol?)
-    owls:ServiceCategory :service_category ;
-
-    # a reference to a dcat dataset
-    # but we should discuss the verbs
-    dcat:dataset :a_dataset ;
-
-    # and a metadata record
-    dcat:record :a_metadata_record 
+    owls:ServiceCategory :2ef2dd59-9e51-4f4b-b820-46ffa5261492 ;
 
     # and our harvested url
-    bcube:url :response_url ;
+    bcube:hasUrl :1fa7bbec-2fc1-44ad-a6ff-06c261cce57b ;
     .
 
-:wcs_contact
+:5e43e024-7400-485b-80e6-b33ffe3bf962
     a foaf:Person ;
     foaf:name "A. Researcher" ;
     rdfs:label "A GIS Person" ;
     .
 
-:service_category
+:2ef2dd59-9e51-4f4b-b820-46ffa5261492
     a owls:ServiceCategory ;
     # this is also not really the correct usage (it is an enumeration?)
     owls:categoryName "Response Types" ;
     owls:taxonomy "OGC" ;
     .
 
-:response_url 
+:1fa7bbec-2fc1-44ad-a6ff-06c261cce57b 
     a bcube:Url ;
     # the url
     bcube:location "http://www.example.com/response?service=wcs&version=1.1.2&request=GetCapabilities"^^xsd:anyURL ; 
@@ -110,7 +103,7 @@ TODOs:
     dc:modified "2015-06-25T07:30.246Z"^^xsd:date ;
     .
     
-:a_profiles_bbox
+:f173e6ba-d8f6-4ec9-b609-e30cd6dedbcd
     a esip:BoundingBox ;
     # these are not correct as far as mapping to the wkt, fyi. that isn't even a proper bbox!
     esip:northBound "4.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
@@ -145,7 +138,7 @@ TODOs:
 ##### Example 2. A Dataset
 
 ```
-:a_dataset
+:2aeae03e-c740-40e1-b22b-d73046e89100
     a dcat:dataset ;
     dc:title "Distribution of Turtles in the city of Boulder" ;
     dc:description" "A longer discussion of all the turtles in the city of Boulder and why we care." ;
@@ -153,7 +146,7 @@ TODOs:
     esip:Keyword "turtles ; biodiversity ; wetlands ; boulder ;" ;
     dcat:hasDistribution :dataset_distribution ;
     bcube:hasParameter :turtle_name, :turtle_location ;
-    bcube:isDocumentedBy :a_metadata_record ;
+    bcube:isDocumentedBy :7eaf72fd-a63b-4cdf-b44c-15240d53bb85 ;
     .
 
 :dataset_distribution
@@ -193,7 +186,7 @@ TODOs:
 ##### Example 3. A Metadata Record
 
 ```
-:a_metadata_record
+:7eaf72fd-a63b-4cdf-b44c-15240d53bb85
     a dcat:record ;
     dc:title "Distribution of Turtles in the city of Boulder" ;
     dc:description" "A longer discussion of all the turtles in the city of Boulder and why we care." ;
@@ -204,7 +197,7 @@ TODOs:
     dcat:temporal "2000-01-15T00:45:00Z/2010-01-15T00:06:00Z" ; 
     dc:contact :wcs_contact ;
     bcube:hasUrl :metadata_link_1, :metadata_link_2 ;
-    bcube:documents :a_dataset ;
+    bcube:documents :2aeae03e-c740-40e1-b22b-d73046e89100 ;
     .
 
 :metadata_link_1
